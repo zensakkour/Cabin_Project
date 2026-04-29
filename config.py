@@ -46,7 +46,10 @@ RAFTER_MAX_SPACING = 1.20
 FAST_PREVIEW_MODE = False
 
 # Turn this to False if you want no exterior flooring at all.
-BUILD_EXTERIOR_FLOORING = True
+BUILD_EXTERIOR_FLOORING = False
+
+# Turn this to False if the closed cabin should sit directly on the concrete slab.
+BUILD_INTERIOR_FLOORING = False
 
 # Wall cladding boards are the repeated wall tiles/boards.
 SHOW_WALL_CLADDING = not FAST_PREVIEW_MODE

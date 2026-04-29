@@ -62,15 +62,16 @@ def add_floor(area, x1, x2, y1, y2, mats, parent_collection):
 
 
 def build_flooring(mats):
-    add_floor(
-        "closed cabin",
-        closed_x_min,
-        closed_x_max,
-        closed_y_min,
-        closed_y_max,
-        mats,
-        COL_INTERIOR_FLOOR,
-    )
+    if BUILD_INTERIOR_FLOORING:
+        add_floor(
+            "closed cabin",
+            closed_x_min,
+            closed_x_max,
+            closed_y_min,
+            closed_y_max,
+            mats,
+            COL_INTERIOR_FLOOR,
+        )
 
     if BUILD_EXTERIOR_FLOORING:
         add_floor(

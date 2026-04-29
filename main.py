@@ -74,6 +74,7 @@ def build_model():
 
     print("Cabin model generated from modular project.")
     print(f"FAST_PREVIEW_MODE = {FAST_PREVIEW_MODE}")
+    print(f"BUILD_INTERIOR_FLOORING = {config.BUILD_INTERIOR_FLOORING}")
     print(f"BUILD_EXTERIOR_FLOORING = {config.BUILD_EXTERIOR_FLOORING}")
     print(f"SHOW_SCREWS = {config.SHOW_SCREWS}")
     print(f"SHOW_WALL_CLADDING = {config.SHOW_WALL_CLADDING}")

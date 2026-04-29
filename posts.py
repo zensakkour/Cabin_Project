@@ -4,10 +4,10 @@ from layout import *
 from openings import *
 
 
-def add_post(name, x, y, mats):
+def add_post(name, x, y, base_z, mats):
     return cube(
         name,
-        (x, y, z_floor + WALL_HEIGHT / 2),
+        (x, y, base_z + WALL_HEIGHT / 2),
         (POST_SIZE, POST_SIZE, WALL_HEIGHT),
         mats["dark"],
         COL_POSTS,
@@ -44,24 +44,24 @@ def build_posts(mats):
     posts = compute_wall_posts()
 
     for x in posts["wall1"]:
-        add_post("WALL 1 post", x, closed_y_min, mats)
+        add_post("WALL 1 post", x, closed_y_min, z_closed_wall_min, mats)
     for y in posts["wall2"]:
-        add_post("WALL 2 post", closed_x_max, y, mats)
+        add_post("WALL 2 post", closed_x_max, y, z_closed_wall_min, mats)
     for x in posts["wall3"]:
-        add_post("WALL 3 post", x, closed_y_max, mats)
+        add_post("WALL 3 post", x, closed_y_max, z_closed_wall_min, mats)
     for y in posts["wall4"]:
-        add_post("WALL 4 post", closed_x_min, y, mats)
+        add_post("WALL 4 post", closed_x_min, y, z_closed_wall_min, mats)
     for y in posts["wall5"]:
-        add_post("WALL 5 post", open_x_min, y, mats)
+        add_post("WALL 5 post", open_x_min, y, z_open_wall_min, mats)
     for x in posts["wall6"]:
-        add_post("WALL 6 post", x, open_y_max, mats)
+        add_post("WALL 6 post", x, open_y_max, z_open_wall_min, mats)
     for y in posts["wall7"]:
-        add_post("WALL 7 post", l_x_min, y, mats)
+        add_post("WALL 7 post", l_x_min, y, z_open_wall_min, mats)
 
-    add_post("WALL 8 left post", l_x_min, l_y_min, mats)
-    add_post("WALL 8 right post", l_x_max, l_y_min, mats)
+    add_post("WALL 8 left post", l_x_min, l_y_min, z_open_wall_min, mats)
+    add_post("WALL 8 right post", l_x_max, l_y_min, z_open_wall_min, mats)
 
     for y in [open_y_min, open_y_max]:
-        add_post("middle open cell post", l_x_max, y, mats)
+        add_post("middle open cell post", l_x_max, y, z_open_wall_min, mats)
 
     return posts

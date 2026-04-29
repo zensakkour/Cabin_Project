@@ -49,13 +49,13 @@ def build_roof_rafters(name_prefix, x_min, x_max, y_min, y_max, mats):
         )
 
 
-def build_post_extension(name, x, y, top_z, mats):
-    if top_z <= z_wall_max + 0.001:
+def build_post_extension(name, x, y, base_top_z, top_z, mats):
+    if top_z <= base_top_z + 0.001:
         return
     cube(
         name,
-        (x, y, z_wall_max + (top_z - z_wall_max) / 2),
-        (POST_SIZE, POST_SIZE, top_z - z_wall_max),
+        (x, y, base_top_z + (top_z - base_top_z) / 2),
+        (POST_SIZE, POST_SIZE, top_z - base_top_z),
         mats["dark"],
         COL_POSTS,
     )
@@ -109,42 +109,42 @@ def build_sloped_support_frame(mats):
     beam_y("middle spine sloped support beam", l_x_max, l_y_min, open_y_max)
 
     for x in posts["wall1"]:
-        build_post_extension("WALL 1 roof support post", x, closed_y_min, support_bottom(closed_y_min), mats)
+        build_post_extension("WALL 1 roof support post", x, closed_y_min, z_closed_wall_max, support_bottom(closed_y_min), mats)
     for y in posts["wall2"]:
-        build_post_extension("WALL 2 roof support post", closed_x_max, y, support_bottom(y), mats)
+        build_post_extension("WALL 2 roof support post", closed_x_max, y, z_closed_wall_max, support_bottom(y), mats)
     for x in posts["wall3"]:
-        build_post_extension("WALL 3 roof support post", x, closed_y_max, support_bottom(closed_y_max), mats)
+        build_post_extension("WALL 3 roof support post", x, closed_y_max, z_closed_wall_max, support_bottom(closed_y_max), mats)
     for y in posts["wall4"]:
-        build_post_extension("WALL 4 roof support post", closed_x_min, y, support_bottom(y), mats)
+        build_post_extension("WALL 4 roof support post", closed_x_min, y, z_closed_wall_max, support_bottom(y), mats)
     for y in posts["wall5"]:
-        build_post_extension("WALL 5 roof support post", open_x_min, y, support_bottom(y), mats)
+        build_post_extension("WALL 5 roof support post", open_x_min, y, z_open_wall_max, support_bottom(y), mats)
     for y in posts["wall7"]:
-        build_post_extension("WALL 7 roof support post", l_x_min, y, support_bottom(y), mats)
-    build_post_extension("WALL 8 left roof support post", l_x_min, l_y_min, support_bottom(l_y_min), mats)
-    build_post_extension("WALL 8 right roof support post", l_x_max, l_y_min, support_bottom(l_y_min), mats)
-    build_post_extension("middle open cell front roof support post", l_x_max, open_y_min, support_bottom(open_y_min), mats)
-    build_post_extension("middle open cell back roof support post", l_x_max, open_y_max, support_bottom(open_y_max), mats)
+        build_post_extension("WALL 7 roof support post", l_x_min, y, z_open_wall_max, support_bottom(y), mats)
+    build_post_extension("WALL 8 left roof support post", l_x_min, l_y_min, z_open_wall_max, support_bottom(l_y_min), mats)
+    build_post_extension("WALL 8 right roof support post", l_x_max, l_y_min, z_open_wall_max, support_bottom(l_y_min), mats)
+    build_post_extension("middle open cell front roof support post", l_x_max, open_y_min, z_open_wall_max, support_bottom(open_y_min), mats)
+    build_post_extension("middle open cell back roof support post", l_x_max, open_y_max, z_open_wall_max, support_bottom(open_y_max), mats)
 
 
 def build_wall_top_closures(mats):
     wood = mats["wood"]
-    def closure_x(name, x1, x2, y_center, y_ref):
+    def closure_x(name, x1, x2, y_center, y_ref, wall_top_z):
         top_z = roof_bottom_at_y(y_ref)
-        gap = top_z - z_wall_max
+        gap = top_z - wall_top_z
         if gap <= 0.001:
             return
         cube(
             name,
-            ((x1 + x2) / 2, y_center, z_wall_max + gap / 2),
+            ((x1 + x2) / 2, y_center, wall_top_z + gap / 2),
             (x2 - x1, ROOF_CLOSURE_THICKNESS, gap),
             wood,
             COL_WALLS,
         )
 
-    def closure_y(name, x_center, y1, y2):
+    def closure_y(name, x_center, y1, y2, wall_top_z):
         front_top = roof_bottom_at_y(y1)
         back_top = roof_bottom_at_y(y2)
-        if front_top <= z_wall_max + 0.001 and back_top <= z_wall_max + 0.001:
+        if front_top <= wall_top_z + 0.001 and back_top <= wall_top_z + 0.001:
             return
         tapered_box_x(
             name,
@@ -152,21 +152,21 @@ def build_wall_top_closures(mats):
             x_center + ROOF_CLOSURE_THICKNESS / 2,
             y1,
             y2,
-            z_wall_max,
-            z_wall_max,
-            max(front_top, z_wall_max),
-            max(back_top, z_wall_max),
+            wall_top_z,
+            wall_top_z,
+            max(front_top, wall_top_z),
+            max(back_top, wall_top_z),
             wood,
             COL_WALLS,
         )
 
-    closure_x("W1 roof closure", closed_x_min, closed_x_max, closed_y_min - 0.055, closed_y_min)
-    closure_y("W2 roof closure", closed_x_max + 0.055, closed_y_min, closed_y_max)
-    closure_x("W3 roof closure", closed_x_min, closed_x_max, closed_y_max + 0.055, closed_y_max)
-    closure_y("W4 roof closure", closed_x_min - 0.055, closed_y_min, closed_y_max)
-    closure_y("W5 roof closure", open_x_min - 0.055, open_y_min, open_y_max)
-    closure_x("W6 roof closure", open_x_min, open_x_max, open_y_max + 0.055, open_y_max)
-    closure_y("W7 roof closure", l_x_min - 0.055, l_y_min, l_y_max)
+    closure_x("W1 roof closure", closed_x_min, closed_x_max, closed_y_min - 0.055, closed_y_min, z_closed_wall_max)
+    closure_y("W2 roof closure", closed_x_max + 0.055, closed_y_min, closed_y_max, z_closed_wall_max)
+    closure_x("W3 roof closure", closed_x_min, closed_x_max, closed_y_max + 0.055, closed_y_max, z_closed_wall_max)
+    closure_y("W4 roof closure", closed_x_min - 0.055, closed_y_min, closed_y_max, z_closed_wall_max)
+    closure_y("W5 roof closure", open_x_min - 0.055, open_y_min, open_y_max, z_open_wall_max)
+    closure_x("W6 roof closure", open_x_min, open_x_max, open_y_max + 0.055, open_y_max, z_open_wall_max)
+    closure_y("W7 roof closure", l_x_min - 0.055, l_y_min, l_y_max, z_open_wall_max)
 
 
 def build_roof(mats):
