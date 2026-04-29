@@ -30,15 +30,32 @@ SCREW_SIZE = 0.025
 
 ROOF_THICKNESS = 0.08
 ROOF_OVERHANG = 0.20
+ROOF_SLOPE_DROP = 0.42
+ROOF_BACK_CLEARANCE = 0.00
+ROOF_CLOSURE_THICKNESS = 0.09
+TOP_FRAME_WIDTH = 0.09
+TOP_FRAME_DEPTH = 0.16
+RAFTER_WIDTH = 0.08
+RAFTER_DEPTH = 0.14
+RAFTER_MAX_SPACING = 1.20
 
 # =========================
 # VISIBILITY / BUILD FLAGS
 # =========================
+# Fast preview skips the heaviest repeated detail geometry.
+FAST_PREVIEW_MODE = False
+
 # Turn this to False if you want no exterior flooring at all.
 BUILD_EXTERIOR_FLOORING = True
 
+# Wall cladding boards are the repeated wall tiles/boards.
+SHOW_WALL_CLADDING = not FAST_PREVIEW_MODE
+
 # Turn this to False if screws make Blender too slow while designing.
-SHOW_SCREWS = True
+SHOW_SCREWS = not FAST_PREVIEW_MODE
+
+# Debug aid for locating structural posts in Blender.
+SHOW_POST_NUMBERS = True
 
 # =========================
 # COLLECTION NAMES

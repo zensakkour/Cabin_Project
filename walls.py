@@ -131,6 +131,9 @@ def boards_y(name, x, outside_x, y1, y2, posts, mats, openings=[]):
 
 
 def build_walls(mats, posts):
+    if not SHOW_WALL_CLADDING:
+        return
+
     boards_x(
         "WALL 1",
         closed_x_min,
@@ -161,6 +164,8 @@ def build_walls(mats, posts):
 
 
 def build_plates(mats):
+    beam_z = z_wall_max - TOP_FRAME_DEPTH / 2
+
     def plate_x(name, x1, x2, y):
         cube(name + " bottom plate", ((x1 + x2) / 2, y, z_wall_min + 0.025), (x2 - x1, 0.09, 0.05), mats["dark"], COL_POSTS)
         cube(name + " top plate", ((x1 + x2) / 2, y, z_wall_max - 0.025), (x2 - x1, 0.09, 0.05), mats["dark"], COL_POSTS)
@@ -169,6 +174,12 @@ def build_plates(mats):
         cube(name + " bottom plate", (x, (y1 + y2) / 2, z_wall_min + 0.025), (0.09, y2 - y1, 0.05), mats["dark"], COL_POSTS)
         cube(name + " top plate", (x, (y1 + y2) / 2, z_wall_max - 0.025), (0.09, y2 - y1, 0.05), mats["dark"], COL_POSTS)
 
+    def beam_x(name, x1, x2, y):
+        cube(name, ((x1 + x2) / 2, y, beam_z), (x2 - x1, TOP_FRAME_WIDTH, TOP_FRAME_DEPTH), mats["dark"], COL_POSTS)
+
+    def beam_y(name, x, y1, y2):
+        cube(name, (x, (y1 + y2) / 2, beam_z), (TOP_FRAME_WIDTH, y2 - y1, TOP_FRAME_DEPTH), mats["dark"], COL_POSTS)
+
     plate_x("WALL 1", closed_x_min, closed_x_max, closed_y_min)
     plate_y("WALL 2", closed_x_max, closed_y_min, closed_y_max)
     plate_x("WALL 3", closed_x_min, closed_x_max, closed_y_max)
@@ -176,3 +187,12 @@ def build_plates(mats):
     plate_y("WALL 5", open_x_min, open_y_min, open_y_max)
     plate_x("WALL 6", open_x_min, open_x_max, open_y_max)
     plate_y("WALL 7", l_x_min, l_y_min, l_y_max)
+
+    # Tie the freestanding exterior posts into a continuous roof-support frame.
+    beam_x("open front top beam", open_x_min, open_x_max, open_y_min)
+    beam_x("open back top beam", open_x_min, open_x_max, open_y_max)
+    beam_y("open left top beam", open_x_min, open_y_min, open_y_max)
+    beam_x("L rear top beam", l_x_min, l_x_max, l_y_max)
+    beam_x("L front top beam", l_x_min, l_x_max, l_y_min)
+    beam_y("L left top beam", l_x_min, l_y_min, l_y_max)
+    beam_y("middle spine top beam", l_x_max, l_y_min, open_y_max)

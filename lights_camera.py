@@ -12,7 +12,7 @@ def build_lights_camera():
     move_to_collection(sun, COL_LIGHTS_CAMERA)
 
     bpy.ops.object.camera_add(
-        location=(6.5, -7.0, 4.5),
+        location=(0, -11.0, 4.5),
         rotation=(math.radians(60), 0, math.radians(38)),
     )
     camera = bpy.context.object
